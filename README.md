@@ -16,7 +16,7 @@
 - Game Over khi hết mạng (dừng sinh vật cản, tàu phát nổ), nhấn `R` để chơi lại; hiển thị điểm & mạng trên màn hình và Console.
 - **Tính năng mở rộng**: Tàu bất tử và nhấp nháy trong 2 giây sau khi trúng đòn; nhịp sinh vật cản nhanh dần theo thời gian.
 
-### Mô tả từng Script (`Assets/Lab01_SpaceShooter/Scripts/`)
+### Mô tả từng Script (`Assets/Lab01_SpaceShooter/Scripting/`)
 - `Core/GameState.cs`: Enum định nghĩa trạng thái `Playing` và `GameOver`.
 - `Core/IDamageable.cs`: Interface chuẩn hóa hành vi nhận sát thương `TakeDamage(int)`.
 - `Core/ScreenBounds.cs`: Tính ranh giới màn hình trên mặt phẳng XZ bằng `Camera.ScreenToWorldPoint`, hỗ trợ kẹp vị trí và kiểm tra ra ngoài biên.
