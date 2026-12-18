@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &877282134045283634
+--- !u!1001 &3346770823619106662
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 779774211059613018, guid: 292135e043975428598b6268e8270436, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.56067544
+      value: -4.6995816
       objectReference: {fileID: 0}
     - target: {fileID: 779774211059613018, guid: 292135e043975428598b6268e8270436, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6000004
+      value: -2.28294
       objectReference: {fileID: 0}
     - target: {fileID: 779774211059613018, guid: 292135e043975428598b6268e8270436, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.0618315
+      value: -11.12
       objectReference: {fileID: 0}
     - target: {fileID: 779774211059613018, guid: 292135e043975428598b6268e8270436, type: 3}
       propertyPath: m_LocalRotation.w
@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: MuzzleE
       objectReference: {fileID: 0}
+    - target: {fileID: 5881109885349983682, guid: 292135e043975428598b6268e8270436, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881109885349983682, guid: 292135e043975428598b6268e8270436, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881109885349983682, guid: 292135e043975428598b6268e8270436, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.01
+      objectReference: {fileID: 0}
     - target: {fileID: 6127703908236895087, guid: 292135e043975428598b6268e8270436, type: 3}
       propertyPath: m_Name
       value: EnemyShip Variant
@@ -62,41 +74,41 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6127703908236895087, guid: 292135e043975428598b6268e8270436, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1041630232650833229}
+      addedObject: {fileID: 1905429247393427133}
   m_SourcePrefab: {fileID: 100100000, guid: 292135e043975428598b6268e8270436, type: 3}
---- !u!1 &6423612251016230493 stripped
+--- !u!1 &8897956624485774345 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6127703908236895087, guid: 292135e043975428598b6268e8270436, type: 3}
-  m_PrefabInstance: {fileID: 877282134045283634}
+  m_PrefabInstance: {fileID: 3346770823619106662}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1041630232650833229
+--- !u!114 &1905429247393427133
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6423612251016230493}
+  m_GameObject: {fileID: 8897956624485774345}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9abd136bf306d44fbd7a830538c6d12, type: 3}
+  m_Script: {fileID: 11500000, guid: f020625ea1e78ca49adba733da43b257, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lab01.EnemyShip
-  _MoveSpeed: 3.5
+  _MoveSpeed: 4
   _MaxHealth: 2
   _ScoreValue: 25
-  _HitRadius: 0.85
+  _HitRadius: 0.8
   _DespawnMargin: 3
   _ExplosionPrefab: {fileID: 6976786342626809720, guid: 73a1b89c5ac7d4f4fa5494c0142e6991, type: 3}
   _ExplosionClip: {fileID: 8300000, guid: 51e94925ad7794b4b88ed9e2e64cc360, type: 3}
   _ExplosionVolume: 0.8
   _bulletPrefab: {fileID: 4472569562684700414, guid: d8bd8b158bdf847a3bedb6648f0e8842, type: 3}
-  _muzzle: {fileID: 6751279828395237616}
+  _muzzle: {fileID: 9218859765808472740}
   _firstShotDelay: 1
   _fireInterval: 1.8
   _shootClip: {fileID: 8300000, guid: 12a88693ed7924cb4a43f65d35698289, type: 3}
   _shootVolume: 0.5
---- !u!4 &6751279828395237616 stripped
+--- !u!4 &9218859765808472740 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5881109885349983682, guid: 292135e043975428598b6268e8270436, type: 3}
-  m_PrefabInstance: {fileID: 877282134045283634}
+  m_PrefabInstance: {fileID: 3346770823619106662}
   m_PrefabAsset: {fileID: 0}

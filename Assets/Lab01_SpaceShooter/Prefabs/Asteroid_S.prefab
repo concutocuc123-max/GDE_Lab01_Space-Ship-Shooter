@@ -42,10 +42,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 941910320160988919}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b824fd4f3d4f5c48a0e811f6fe61bb0, type: 3}
+  m_Script: {fileID: 11500000, guid: a16a005f29e1f6f4a9e631931edc511b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lab01.Asteroid
-  _MoveSpeed: 5.5
+  _MoveSpeed: 5
   _MaxHealth: 1
   _ScoreValue: 10
   _HitRadius: 0.6

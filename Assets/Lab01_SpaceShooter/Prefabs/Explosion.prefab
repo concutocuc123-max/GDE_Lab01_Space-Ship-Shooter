@@ -4904,7 +4904,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6976786342626809720}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 350b55562ee077f468e57c448ccbd7dd, type: 3}
+  m_Script: {fileID: 11500000, guid: 3e455e90f0f13204fb1edda81d78019c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lab01.AutoDestroy
   _lifeTime: 0.6

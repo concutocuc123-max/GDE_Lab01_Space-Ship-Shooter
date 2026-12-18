@@ -42,7 +42,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6027987700216278374}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b824fd4f3d4f5c48a0e811f6fe61bb0, type: 3}
+  m_Script: {fileID: 11500000, guid: a16a005f29e1f6f4a9e631931edc511b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lab01.Asteroid
   _MoveSpeed: 3
