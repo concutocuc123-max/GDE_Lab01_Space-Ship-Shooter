@@ -1,62 +1,35 @@
-# Lab 01 Starter – Space Ship Shooter
+# 3D Game Engine - Labs
 
-Bộ tài nguyên cho Lab 01: model, Prefab, material, âm thanh và scene đã dựng sẵn. Bộ này **chưa có script**, học viên tự viết toàn bộ gameplay theo đề bài trên Google Classroom.
+## Lab 01: Space Ship Shooter
 
-## Setup
-1. Mở project Unity dùng chung cho các bài Lab (Unity 6 – 6000.3, template **Universal 3D**). Lần đầu: Unity Hub > New project > Universal 3D.
-2. Assets > Import Package > Custom Package… > chọn `Lab01_starter.unitypackage` > Import.
-3. Toàn bộ nội dung nằm trong `Assets/Lab01_SpaceShooter/`. Mở `Scenes/Lab01_Game.unity`.
-4. Tạo thư mục `Assets/Lab01_SpaceShooter/Scripts/` và viết script của Lab 01 trong đó.
+### Điều khiển
+- **WASD / Phím mũi tên**: Di chuyển phi thuyền trong khung màn hình.
+- **Chuột**: Xoay mũi phi thuyền hướng về con trỏ chuột.
+- **Giữ chuột trái**: Bắn đạn liên tục theo tốc độ bắn cố định.
+- **Phím R** (khi Game Over): Chơi lại từ đầu.
 
-## Folder
-| Thư mục | Nội dung |
-|---|---|
-| Scenes | `Lab01_Game` |
-| Prefabs | Prefab tàu, thiên thạch, đạn, hiệu ứng nổ |
-| Models | Model Kenney Space Kit |
-| Materials | Material đạn, nền sao, hiệu ứng nổ |
-| Audio | Âm thanh bắn, nổ, Game Over |
-| Scripts | Học viên tự tạo |
+### Tính năng đã hoàn thành
+- Phi thuyền di chuyển mượt trong giới hạn màn hình và luôn xoay mũi theo con trỏ chuột.
+- Bắn đạn liên tục từ `Muzzle` theo `fireRate`; đạn tự hủy khi ra khỏi màn hình.
+- Sinh ngẫu nhiên thiên thạch 2 kích cỡ (`Asteroid_S`, `Asteroid_L` khác nhau về máu, tốc độ, điểm) và tàu địch (`EnemyShip`) ở mép trên bằng `Coroutine`.
+- Tàu địch định kỳ bắn đạn nhắm về phía vị trí người chơi.
+- Xét va chạm hoàn toàn bằng khoảng cách `Vector3.Distance` (đạn–vật cản, vật cản–tàu, đạn địch–tàu).
+- Hiệu ứng nổ từ Prefab, phát âm thanh khi bắn/nổ/trúng đòn, tính điểm và quản lý 3 mạng.
+- Game Over khi hết mạng (dừng sinh vật cản, tàu phát nổ), nhấn `R` để chơi lại; hiển thị điểm & mạng trên màn hình và Console.
+- **Tính năng mở rộng**: Tàu bất tử và nhấp nháy trong 2 giây sau khi trúng đòn; nhịp sinh vật cản nhanh dần theo thời gian.
 
-## Scene Lab01_Game
-| GameObject | Ghi chú |
-|---|---|
-| Main Camera | Đặt ở (0, 20, 0), nhìn thẳng xuống. Mặt phẳng chơi là mặt XZ (y = 0); hướng lên trên màn hình là +Z |
-| Directional Light | Ánh sáng chính |
-| Starfield | Particle System tạo nền sao bay xuống, chạy sẵn, không cần code |
-| GameManager | GameObject trống, có sẵn AudioSource |
-| Spawner | GameObject trống |
-| PlayerShip | Tàu người chơi ở (0, 0, -7), có AudioSource và điểm bắn `Muzzle` |
+### Mô tả từng Script (`Assets/Lab01_SpaceShooter/Scripts/`)
+- `Core/GameState.cs`: Enum định nghĩa trạng thái `Playing` và `GameOver`.
+- `Core/IDamageable.cs`: Interface chuẩn hóa hành vi nhận sát thương `TakeDamage(int)`.
+- `Core/ScreenBounds.cs`: Tính ranh giới màn hình trên mặt phẳng XZ bằng `Camera.ScreenToWorldPoint`, hỗ trợ kẹp vị trí và kiểm tra ra ngoài biên.
+- `Core/GameManager.cs`: Singleton quản lý điểm, mạng, kiểm tra va chạm bằng `Vector3.Distance`, xử lý Game Over, restart bằng phím `R` và hiển thị HUD/Console.
+- `Player/PlayerShip.cs`: Điều khiển di chuyển (Input System), xoay theo chuột, giữ chuột trái bắn đạn, xử lý nhận sát thương và Coroutine bất tử/nhấp nháy 2 giây.
+- `Combat/Bullet.cs`: Di chuyển đạn theo trục tiến và tự hủy khi vượt khỏi biên màn hình.
+- `Hazards/Hazard.cs`: Lớp trừu tượng quản lý máu, di chuyển xuống dưới, hiệu ứng nổ, âm thanh và cộng điểm cho vật cản.
+- `Hazards/Asteroid.cs`: Kế thừa `Hazard`, bổ sung hiệu ứng tự xoay ngẫu nhiên cho thiên thạch.
+- `Hazards/EnemyShip.cs`: Kế thừa `Hazard`, dùng `InvokeRepeating` để bắn đạn về phía người chơi.
+- `Hazards/HazardSpawner.cs`: Dùng `Coroutine` sinh ngẫu nhiên thiên thạch và tàu địch ở mép trên, rút ngắn chu kỳ sinh dần theo thời gian.
+- `Effects/AutoDestroy.cs`: Dùng `Invoke` và `Coroutine` để thu nhỏ rồi tự hủy hiệu ứng nổ.
 
-## Prefabs
-| Prefab | Ghi chú |
-|---|---|
-| PlayerShip | Model `craft_speederA`, mũi tàu hướng +Z, child `Muzzle` ở đầu mũi |
-| EnemyShip | Model `craft_racer` quay mũi xuống (−Z), child `Muzzle` |
-| Asteroid_S, Asteroid_M, Asteroid_L | Thiên thạch 3 kích cỡ |
-| PlayerBullet | Đạn xanh phát sáng, hướng bay +Z của Prefab |
-| EnemyBullet | Đạn đỏ |
-| Explosion | Hiệu ứng nổ, tự hủy khi chạy xong (chỉ cần `Instantiate`) |
-
-## Input
-Dùng Input Actions có sẵn của template (`Assets/InputSystem_Actions.inputactions`):
-- `Player/Move`: WASD, phím mũi tên.
-- `Player/Attack`: chuột trái.
-- Vị trí chuột: `Mouse.current.position.ReadValue()`.
-
-## Audio
-| File | Gợi ý dùng |
-|---|---|
-| laser1 | Người chơi bắn |
-| laser6 | Tàu địch bắn |
-| spaceTrash2 | Thiên thạch vỡ |
-| lowDown | Tàu địch nổ |
-| impactMetal_heavy_000 | Tàu người chơi trúng đòn |
-| jingles_NES00 | Game Over |
-
-## Submission
-Làm xong thì commit với message `lab01` rồi push lên repo GitHub của các bài Lab.
-
-## Credits
-- Kenney Space Kit – https://kenney.nl/assets/space-kit (CC0)
-- Kenney Digital Audio, Impact Sounds, Music Jingles – https://kenney.nl (CC0)
+### Nguồn Asset & Giấy phép
+- Toàn bộ model 3D, material, Prefab cơ sở và âm thanh sử dụng từ gói `Lab01_starter.unitypackage` do giảng viên môn 3D Game Engine cung cấp 
